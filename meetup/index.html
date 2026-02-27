@@ -1,0 +1,3663 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>早期内定meetup｜採用直結型就活イベント</title>
+  <meta name="description" content="東大・早慶など上位校の28卒学生限定。企業から個別フィードバックがもらえる少人数制座談会。Webテスト・一次面接免除の特別選考ルートも。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       RESET & BASE
+    ======================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+      color: #333;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ========================================
+       CSS VARIABLES
+    ======================================== */
+    :root {
+      --navy-deep: #0c1a3e;
+      --navy-dark: #132352;
+      --navy: #1b2d6e;
+      --navy-light: #2a4494;
+      --blue: #4a8fd9;
+      --blue-light: #6cb4ee;
+      --blue-pale: #a8d8f0;
+      --green: #5bad5e;
+      --green-light: #8dd48f;
+      --orange: #e89840;
+      --orange-dark: #c47020;
+      --orange-shadow: #8a4e10;
+      --yellow: #f2d04a;
+      --yellow-hover: #e6c030;
+      --white: #ffffff;
+    }
+
+    /* ========================================
+       NAVIGATION
+    ======================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(19, 35, 82, 0.08);
+      transition: background 0.3s ease;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .nav__logo-mark {
+      flex-shrink: 0;
+    }
+
+    .nav__logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-ja {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      font-size: 0.7rem;
+      color: var(--navy-dark);
+      letter-spacing: 0.08em;
+    }
+
+    .logo-en {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--orange);
+      letter-spacing: 0.12em;
+      font-style: normal;
+    }
+
+    .nav__links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav__links a {
+      color: rgba(19, 35, 82, 0.7);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav__links a:hover {
+      color: var(--navy-dark);
+    }
+
+    .nav__cta-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav__cta--primary {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .nav__cta--primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-1px);
+    }
+
+    .nav__cta--outline {
+      border: 1.5px solid rgba(19, 35, 82, 0.25);
+      color: var(--navy-dark);
+      background: transparent;
+    }
+
+    .nav__cta--outline:hover {
+      border-color: var(--navy);
+      background: rgba(19, 35, 82, 0.05);
+    }
+
+    /* Hamburger (mobile) */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav__hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--navy-dark);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* ========================================
+       HERO SECTION
+    ======================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        url('スクショ/ヒーロー写真.png') center center / cover no-repeat;
+    }
+
+    /* Dark navy overlay on top of the photo */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg,
+          rgba(12, 26, 62, 0.55) 0%,
+          rgba(19, 35, 82, 0.45) 30%,
+          rgba(27, 45, 110, 0.40) 55%,
+          rgba(30, 56, 120, 0.38) 75%,
+          rgba(36, 74, 138, 0.45) 100%
+        );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Ambient radial glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      height: 70%;
+      background: radial-gradient(ellipse, rgba(42, 80, 160, 0.2) 0%, transparent 65%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ========================================
+       BACKGROUND WATERMARK TEXT
+    ======================================== */
+    .hero__watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(6rem, 18vw, 16rem);
+      color: rgba(255, 255, 255, 0.025);
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 1;
+      user-select: none;
+    }
+
+    /* ========================================
+       DECORATIVE TRIANGLES
+    ======================================== */
+    .tri {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .tri svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* --- Positions --- */
+    .tri--1  { top: 8%;   left: 4%;   width: 75px;  transform: rotate(-15deg); }
+    .tri--2  { top: 14%;  right: 6%;  width: 110px; transform: rotate(10deg); }
+    .tri--3  { top: 6%;   left: 32%;  width: 40px;  transform: rotate(25deg); }
+    .tri--4  { top: 30%;  left: 2%;   width: 55px;  transform: rotate(180deg); }
+    .tri--5  { top: 22%;  right: 22%; width: 50px;  transform: rotate(-5deg); }
+    .tri--6  { top: 50%;  left: 6%;   width: 130px; transform: rotate(165deg); }
+    .tri--7  { top: 42%;  right: 4%;  width: 90px;  transform: rotate(-20deg); }
+    .tri--8  { top: 65%;  right: 15%; width: 60px;  transform: rotate(30deg); }
+    .tri--9  { top: 12%;  right: 35%; width: 32px;  transform: rotate(50deg); }
+    .tri--10 { top: 58%;  left: 22%;  width: 45px;  transform: rotate(-30deg); }
+    .tri--11 { top: 75%;  left: 8%;   width: 100px; transform: rotate(5deg); }
+    .tri--12 { top: 70%;  right: 8%;  width: 70px;  transform: rotate(-10deg); }
+    .tri--13 { top: 38%;  left: 18%;  width: 35px;  transform: rotate(80deg); }
+    .tri--14 { top: 82%;  left: 35%;  width: 55px;  transform: rotate(175deg); }
+    .tri--15 { top: 85%;  right: 30%; width: 42px;  transform: rotate(-45deg); }
+
+    /* --- Animations --- */
+    .tri { opacity: 0; animation: triFadeIn 1s ease forwards; }
+    .tri--1  { animation-delay: 0.1s; }
+    .tri--2  { animation-delay: 0.3s; }
+    .tri--3  { animation-delay: 0.15s; }
+    .tri--4  { animation-delay: 0.5s; }
+    .tri--5  { animation-delay: 0.25s; }
+    .tri--6  { animation-delay: 0.4s; }
+    .tri--7  { animation-delay: 0.55s; }
+    .tri--8  { animation-delay: 0.65s; }
+    .tri--9  { animation-delay: 0.2s; }
+    .tri--10 { animation-delay: 0.45s; }
+    .tri--11 { animation-delay: 0.35s; }
+    .tri--12 { animation-delay: 0.6s; }
+    .tri--13 { animation-delay: 0.3s; }
+    .tri--14 { animation-delay: 0.5s; }
+    .tri--15 { animation-delay: 0.7s; }
+
+    @keyframes triFadeIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Override transform for each triangle after fade-in (combine scale(1) with their rotation) */
+    .tri--1  { animation: triFadeIn 1s ease 0.1s forwards, triFloat1 9s ease-in-out 1.1s infinite; }
+    .tri--2  { animation: triFadeIn 1s ease 0.3s forwards, triFloat2 7s ease-in-out 1.3s infinite; }
+    .tri--3  { animation: triFadeIn 1s ease 0.15s forwards, triFloat3 8s ease-in-out 1.15s infinite; }
+    .tri--4  { animation: triFadeIn 1s ease 0.5s forwards, triFloat1 10s ease-in-out 1.5s infinite; }
+    .tri--5  { animation: triFadeIn 1s ease 0.25s forwards, triFloat2 8.5s ease-in-out 1.25s infinite; }
+    .tri--6  { animation: triFadeIn 1s ease 0.4s forwards, triFloat3 9.5s ease-in-out 1.4s infinite; }
+    .tri--7  { animation: triFadeIn 1s ease 0.55s forwards, triFloat1 7.5s ease-in-out 1.55s infinite; }
+    .tri--8  { animation: triFadeIn 1s ease 0.65s forwards, triFloat2 8s ease-in-out 1.65s infinite; }
+    .tri--9  { animation: triFadeIn 1s ease 0.2s forwards, triFloat3 6.5s ease-in-out 1.2s infinite; }
+    .tri--10 { animation: triFadeIn 1s ease 0.45s forwards, triFloat1 9s ease-in-out 1.45s infinite; }
+    .tri--11 { animation: triFadeIn 1s ease 0.35s forwards, triFloat2 8s ease-in-out 1.35s infinite; }
+    .tri--12 { animation: triFadeIn 1s ease 0.6s forwards, triFloat3 7s ease-in-out 1.6s infinite; }
+    .tri--13 { animation: triFadeIn 1s ease 0.3s forwards, triFloat1 8.5s ease-in-out 1.3s infinite; }
+    .tri--14 { animation: triFadeIn 1s ease 0.5s forwards, triFloat2 9s ease-in-out 1.5s infinite; }
+    .tri--15 { animation: triFadeIn 1s ease 0.7s forwards, triFloat3 7.5s ease-in-out 1.7s infinite; }
+
+    @keyframes triFloat1 {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    @keyframes triFloat2 {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50%      { transform: translateY(-10px) translateX(5px); }
+    }
+    @keyframes triFloat3 {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px) translateX(-4px); }
+    }
+
+    /* ========================================
+       HERO CONTENT
+    ======================================== */
+    .hero__content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 100px 24px 160px;
+      max-width: 900px;
+    }
+
+    .hero__eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+
+    .hero__pretitle {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 24px;
+      letter-spacing: 0.12em;
+      animation: fadeInUp 0.8s ease 0.35s both;
+    }
+
+    .hero__title {
+      line-height: 1.05;
+      margin-bottom: 12px;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+
+    .hero__title-jp {
+      display: block;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 9vw, 6.5rem);
+      color: var(--orange);
+      letter-spacing: 0.08em;
+      text-shadow:
+        1px 1px 0 var(--orange-dark),
+        2px 2px 0 var(--orange-dark),
+        3px 3px 0 var(--orange-shadow),
+        4px 4px 0 var(--orange-shadow),
+        5px 5px 0 rgba(80, 45, 10, 0.5),
+        6px 6px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .hero__title-en {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(5rem, 13vw, 10rem);
+      color: var(--orange);
+      text-transform: lowercase;
+      letter-spacing: 0.01em;
+      text-shadow:
+        1px 1px 0 var(--orange-dark),
+        2px 2px 0 var(--orange-dark),
+        3px 3px 0 var(--orange-shadow),
+        4px 4px 0 var(--orange-shadow),
+        5px 5px 0 rgba(80, 45, 10, 0.5),
+        6px 6px 12px rgba(0, 0, 0, 0.25);
+      margin-top: -4px;
+    }
+
+    .hero__subtitle {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--white);
+      margin-top: 18px;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+      line-height: 1.5;
+      animation: fadeInUp 0.8s ease 0.65s both;
+    }
+
+    .hero__subtitle2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+      animation: fadeInUp 0.8s ease 0.75s both;
+    }
+
+    .hero__cta-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.72);
+      letter-spacing: 0.06em;
+      animation: fadeInUp 0.8s ease 1.1s both;
+    }
+
+    .hero__tags {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      animation: fadeInUp 0.8s ease 0.8s both;
+    }
+
+    .hero__tag {
+      display: inline-block;
+      padding: 6px 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 4px;
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 52px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 50px;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      box-shadow:
+        0 4px 20px rgba(232, 152, 64, 0.3),
+        0 1px 3px rgba(0, 0, 0, 0.1);
+      animation: fadeInUp 0.8s ease 0.95s both;
+    }
+
+    .hero__cta:hover {
+      background: var(--orange-dark);
+      transform: translateY(-3px);
+      box-shadow:
+        0 8px 32px rgba(232, 152, 64, 0.45),
+        0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .hero__cta:active {
+      transform: translateY(-1px);
+    }
+
+    /* ========================================
+       DIAGONAL BOTTOM TRANSITION
+    ======================================== */
+    .hero__diagonal {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      line-height: 0;
+    }
+
+    .hero__diagonal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Large transition triangles that bridge hero → next section */
+    .hero__bridge-tri {
+      position: absolute;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .hero__bridge-tri--1 {
+      bottom: 0;
+      left: -2%;
+      width: 28%;
+    }
+
+    .hero__bridge-tri--2 {
+      bottom: 2%;
+      left: 12%;
+      width: 14%;
+    }
+
+    .hero__bridge-tri--3 {
+      bottom: 0;
+      right: 5%;
+      width: 18%;
+    }
+
+    /* ========================================
+       ANIMATIONS
+    ======================================== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========================================
+       FLOATING CTA (bridge between hero & about)
+    ======================================== */
+    .floating-cta {
+      display: flex;
+      justify-content: center;
+      margin-top: -32px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .floating-cta__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 52px;
+      background: linear-gradient(135deg, var(--orange) 0%, #e8a840 100%);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 50px;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      box-shadow:
+        0 4px 24px rgba(232, 152, 64, 0.35),
+        0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .floating-cta__btn:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 8px 32px rgba(232, 152, 64, 0.5),
+        0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ========================================
+       ABOUT SECTION
+    ======================================== */
+    .section-about {
+      position: relative;
+      padding: 60px 24px 120px;
+      text-align: center;
+      background: #faf7f1;
+      overflow: hidden;
+    }
+
+    .section-about__diagonal {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      line-height: 0;
+    }
+
+    .section-about__diagonal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .section-about__label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      color: var(--navy);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .section-about__title {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 36px;
+    }
+
+    .section-about__desc {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 2;
+      color: #444;
+      letter-spacing: 0.02em;
+    }
+
+    .section-about__desc .highlight {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .section-about__blockquote {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 36px;
+      background: #f0f4fa;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 2;
+      color: #555;
+      letter-spacing: 0.02em;
+    }
+
+    /* Decorative triangles for about section */
+    .about-tri {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .about-tri svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .about-tri--1 { top: 5%;   left: 2%;   width: 70px;  transform: rotate(-10deg); }
+    .about-tri--2 { top: 15%;  right: 3%;  width: 90px;  transform: rotate(15deg); }
+    .about-tri--3 { bottom: 20%; left: 5%;  width: 55px;  transform: rotate(170deg); }
+    .about-tri--4 { top: 40%;  right: 6%;  width: 45px;  transform: rotate(-25deg); }
+    .about-tri--5 { bottom: 10%; right: 8%; width: 65px;  transform: rotate(5deg); }
+    .about-tri--6 { top: 8%;   left: 15%;  width: 35px;  transform: rotate(40deg); }
+
+    /* ========================================
+       THREE BENEFITS SECTION
+    ======================================== */
+    .section-benefits {
+      position: relative;
+      padding: 80px 24px 20px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .section-benefits__header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-benefits__label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--navy);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .section-benefits__title {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .section-benefits__title .accent {
+      color: var(--orange);
+    }
+
+    /* Benefit card */
+    .benefit {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      max-width: 900px;
+      margin: 0 auto 72px;
+    }
+
+    .benefit--reverse {
+      flex-direction: row-reverse;
+    }
+
+    .benefit__text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .benefit__number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .benefit__heading {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      line-height: 1.5;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .benefit__desc {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.9;
+      color: #555;
+      letter-spacing: 0.01em;
+    }
+
+    /* Benefit image area (placeholder for photos) */
+    .benefit__visual {
+      flex: 1;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .benefit__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .benefit__visual--1 {
+      background: linear-gradient(135deg, #f5e6c8 0%, #edd9a8 100%);
+    }
+
+    .benefit__visual--2 {
+      background: linear-gradient(135deg, #d4e2f0 0%, #bcd0e8 100%);
+    }
+
+    .benefit__visual--3 {
+      background: linear-gradient(135deg, #e0daf0 0%, #c8bce8 100%);
+    }
+
+    .benefit__visual--4 {
+      background: linear-gradient(135deg, #d0eadf 0%, #b0d8c4 100%);
+    }
+
+    /* Placeholder icon inside visual */
+    .benefit__icon {
+      font-size: 3.5rem;
+      opacity: 0.5;
+    }
+
+    /* Decorative triangles for benefits section */
+    .benefits-tri {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .benefits-tri svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .benefits-tri--1 { top: 4%;    left: 2%;   width: 65px;  transform: rotate(-12deg); }
+    .benefits-tri--2 { top: 18%;   right: 3%;  width: 85px;  transform: rotate(20deg); }
+    .benefits-tri--3 { top: 35%;   left: 4%;   width: 45px;  transform: rotate(160deg); }
+    .benefits-tri--4 { top: 50%;   right: 5%;  width: 55px;  transform: rotate(-30deg); }
+    .benefits-tri--5 { top: 68%;   left: 3%;   width: 75px;  transform: rotate(8deg); }
+    .benefits-tri--6 { top: 80%;   right: 2%;  width: 40px;  transform: rotate(45deg); }
+    .benefits-tri--7 { top: 10%;   right: 12%; width: 30px;  transform: rotate(-50deg); }
+    .benefits-tri--8 { top: 90%;   left: 6%;   width: 50px;  transform: rotate(170deg); }
+
+    /* ========================================
+       FLOW THE EVENT SECTION
+    ======================================== */
+    .section-flow {
+      position: relative;
+      padding: 80px 24px 140px;
+      background: #edf1f8;
+      overflow: hidden;
+    }
+
+    .section-flow__header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-flow__label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--navy);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .section-flow__title {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .section-flow__subtitle {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 56px;
+      letter-spacing: 0.02em;
+    }
+
+    .flow-cards {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .flow-item {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .flow-card {
+      position: relative;
+      padding-top: 40px;
+      height: 100%;
+    }
+
+    /* Arrow between cards */
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      padding: 0 4px;
+      padding-top: 40px;
+      flex-shrink: 0;
+    }
+
+    .flow-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Large background number */
+    .flow-card__bg-number {
+      position: absolute;
+      top: 0;
+      left: 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 5.5rem;
+      font-weight: 900;
+      color: rgba(27, 45, 110, 0.1);
+      line-height: 1;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .flow-card__inner {
+      position: relative;
+      z-index: 2;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 0;
+      box-shadow: 0 2px 16px rgba(19, 35, 82, 0.06);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .flow-card__photo {
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+      background: #dde3ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-card__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .flow-card__photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(19, 35, 82, 0.35);
+    }
+
+    .flow-card__photo-placeholder svg {
+      width: 36px;
+      height: 36px;
+    }
+
+    .flow-card__photo-placeholder span {
+      font-size: 0.65rem;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    .flow-card__body {
+      padding: 20px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .flow-card__icon {
+      font-size: 2rem;
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .flow-card__step {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .flow-card__heading {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    .flow-card__desc {
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.8;
+      color: #666;
+      letter-spacing: 0.01em;
+    }
+
+    /* Decorative triangles for flow section */
+    .flow-tri {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .flow-tri svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .flow-tri--1 { top: 6%;   right: 3%;  width: 80px;  transform: rotate(10deg); }
+    .flow-tri--2 { bottom: 8%; left: 2%;  width: 60px;  transform: rotate(-15deg); }
+    .flow-tri--3 { top: 12%;  left: 5%;   width: 40px;  transform: rotate(35deg); }
+
+    /* ========================================
+       PARTICIPATING COMPANIES SECTION
+    ======================================== */
+    .section-companies {
+      position: relative;
+      padding: 80px 24px 120px;
+      background: #faf7f1;
+      overflow: hidden;
+    }
+
+    .section-companies__header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-companies__label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--navy);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .section-companies__title {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 960px;
+      margin: 0 auto 40px;
+    }
+
+    .company-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 0;
+      box-shadow: 0 2px 16px rgba(19, 35, 82, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .company-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(19, 35, 82, 0.1);
+    }
+
+    .company-card__logo {
+      width: 100%;
+      height: 110px;
+      background: #f0f2f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(19, 35, 82, 0.07);
+      flex-shrink: 0;
+    }
+
+    .company-card__logo img {
+      max-width: 70%;
+      max-height: 70%;
+      object-fit: contain;
+    }
+
+    .company-card__logo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(19, 35, 82, 0.3);
+    }
+
+    .company-card__logo-placeholder svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    .company-card__logo-placeholder span {
+      font-size: 0.62rem;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    .company-card__body {
+      padding: 24px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .company-card__name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+
+    .company-card__desc {
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.85;
+      color: #666;
+      letter-spacing: 0.01em;
+    }
+
+    .section-companies__note {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #999;
+      letter-spacing: 0.02em;
+    }
+
+    /* Diagonal for flow → companies */
+    .section-flow__diagonal {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      line-height: 0;
+    }
+
+    .section-flow__diagonal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Diagonal for companies → next */
+    .section-companies__diagonal {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      line-height: 0;
+    }
+
+    .section-companies__diagonal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Decorative triangles for companies section */
+    .companies-tri {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .companies-tri svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .companies-tri--1 { top: 5%;    left: 3%;   width: 60px;  transform: rotate(15deg); }
+    .companies-tri--2 { top: 12%;   right: 4%;  width: 75px;  transform: rotate(-20deg); }
+    .companies-tri--3 { bottom: 15%; left: 5%;  width: 50px;  transform: rotate(170deg); }
+    .companies-tri--4 { bottom: 20%; right: 6%; width: 40px;  transform: rotate(35deg); }
+
+    /* ========================================
+       MID CTA (after benefits)
+    ======================================== */
+    .mid-cta {
+      position: relative;
+      text-align: center;
+      padding: 40px 24px 140px;
+      background: var(--white);
+    }
+
+    .mid-cta__diagonal {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      line-height: 0;
+    }
+
+    .mid-cta__diagonal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .mid-cta__text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+
+    .mid-cta__text .highlight {
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .mid-cta__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 48px;
+      background: var(--navy-dark);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 50px;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 16px rgba(19, 35, 82, 0.25);
+    }
+
+    .mid-cta__btn:hover {
+      background: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(19, 35, 82, 0.35);
+    }
+
+    /* ========================================
+       OUTLINE SECTION
+    ======================================== */
+    .section-outline {
+      position: relative;
+      background: #ffffff;
+      padding: 100px 24px 140px;
+      overflow: hidden;
+    }
+
+    .section-outline__header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-outline__label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+
+    .section-outline__title {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .outline-table {
+      max-width: 780px;
+      margin: 0 auto 52px;
+    }
+
+    .outline-row {
+      display: flex;
+      border-bottom: 1px solid rgba(19,35,82,0.1);
+      padding: 22px 0;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .outline-row:first-child {
+      border-top: 1px solid rgba(19,35,82,0.1);
+    }
+
+    .outline-row__label {
+      width: 110px;
+      flex-shrink: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.04em;
+      padding-top: 3px;
+    }
+
+    .outline-row__value {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #444;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+    }
+
+    .outline-dates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .outline-date-tag {
+      background: rgba(19,35,82,0.05);
+      border: 1px solid rgba(19,35,82,0.12);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      color: var(--navy-dark);
+      white-space: nowrap;
+    }
+
+    /* Access & Map */
+    .section-outline__access {
+      max-width: 780px;
+      margin: 0 auto 52px;
+    }
+
+    .section-outline__access-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .access-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .access-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(19,35,82,0.05);
+      border: 1px solid rgba(19,35,82,0.1);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      color: var(--navy-dark);
+    }
+
+    .access-tag__label {
+      font-weight: 700;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .map-wrapper {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(19,35,82,0.1);
+      height: 400px;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .map-wrapper { height: 300px; }
+      .access-tag { font-size: 0.82rem; }
+    }
+
+    .section-outline__cta {
+      text-align: center;
+    }
+
+    .section-outline__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 18px 52px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 50px;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(232, 152, 64, 0.35);
+    }
+
+    .section-outline__btn:hover {
+      background: #c47020;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(232, 152, 64, 0.45);
+    }
+
+    .section-outline__diagonal {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      line-height: 0;
+    }
+
+    .section-outline__diagonal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .section-outline__tri {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+
+    /* ========================================
+       FAQ SECTION
+    ======================================== */
+    .section-faq {
+      position: relative;
+      background: #edf1f8;
+      padding: 100px 24px 140px;
+      overflow: hidden;
+    }
+
+    .section-faq__header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-faq__label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .section-faq__title {
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+    }
+
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(19, 35, 82, 0.12);
+    }
+
+    .faq-item:first-child {
+      border-top: 1px solid rgba(19, 35, 82, 0.12);
+    }
+
+    .faq-item__question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .faq-item__q-badge {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .faq-item__q-text {
+      flex: 1;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+    }
+
+    .faq-item__icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--navy);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item__icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .faq-item__question[aria-expanded="true"] .faq-item__icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-item__answer {
+      display: none;
+      padding: 0 4px 22px 46px;
+    }
+
+    .faq-item__answer.is-open {
+      display: block;
+    }
+
+    .faq-item__answer p {
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.9;
+      color: #555;
+      letter-spacing: 0.02em;
+    }
+
+    .faq-tri {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .faq-tri svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .faq-tri--1 { top: 5%;   right: 3%;  width: 70px; transform: rotate(15deg); }
+    .faq-tri--2 { bottom: 15%; left: 2%; width: 55px; transform: rotate(-10deg); }
+    .faq-tri--3 { top: 40%;  right: 5%;  width: 40px; transform: rotate(30deg); }
+
+    .section-faq__diagonal {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      line-height: 0;
+    }
+
+    .section-faq__diagonal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* ========================================
+       FINAL CTA SECTION
+    ======================================== */
+    .section-final-cta {
+      position: relative;
+      background: #faf7f1;
+      padding: 100px 24px 110px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .final-tri {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .final-tri svg { display: block; width: 100%; height: 100%; }
+
+    .final-tri--1 { top: 8%;   left: 3%;   width: 80px;  transform: rotate(-15deg); }
+    .final-tri--2 { top: 15%;  right: 4%;  width: 110px; transform: rotate(20deg); }
+    .final-tri--3 { bottom: 12%; right: 6%; width: 60px;  transform: rotate(-5deg); }
+    .final-tri--4 { bottom: 20%; left: 5%;  width: 90px;  transform: rotate(30deg); }
+
+    .final-cta__label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: rgba(19,35,82,0.45);
+      margin-bottom: 16px;
+    }
+
+    .final-cta__title {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .final-cta__subtitle {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .final-cta__desc {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #666;
+      line-height: 1.9;
+      margin-bottom: 36px;
+      letter-spacing: 0.02em;
+    }
+
+    .final-cta__badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 0 auto 48px;
+      max-width: 600px;
+    }
+
+    .final-cta__badges li {
+      background: rgba(19,35,82,0.06);
+      border: 1px solid rgba(19,35,82,0.14);
+      color: var(--navy-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 7px 18px;
+      border-radius: 50px;
+    }
+
+    .final-cta__btn-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .final-cta__btn-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(19,35,82,0.5);
+      letter-spacing: 0.1em;
+      background: rgba(19,35,82,0.07);
+      padding: 3px 14px;
+      border-radius: 50px;
+    }
+
+    .final-cta__btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 22px 68px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 50px;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 28px rgba(232,152,64,0.4);
+    }
+
+    .final-cta__btn:hover {
+      background: #c47020;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 36px rgba(232,152,64,0.5);
+    }
+
+    .final-cta__btn-sub {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    /* ========================================
+       FOOTER
+    ======================================== */
+    .footer {
+      background: #edf1f8;
+      padding: 32px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(19,35,82,0.08);
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer__brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer__brand .logo-ja {
+      font-size: 0.72rem;
+    }
+
+    .footer__brand .logo-en {
+      font-size: 1.05rem;
+    }
+
+    .footer__copy {
+      font-size: 0.72rem;
+      color: rgba(19,35,82,0.4);
+      letter-spacing: 0.04em;
+    }
+
+    /* ========================================
+       RESPONSIVE
+    ======================================== */
+    @media (max-width: 900px) {
+      .nav__links {
+        display: none;
+      }
+
+      .nav__hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero__content {
+        padding: 90px 16px 150px;
+      }
+
+      .hero__eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.25em;
+      }
+
+      .hero__pretitle {
+        font-size: 0.88rem;
+      }
+
+      .hero__subtitle {
+        font-size: 0.88rem;
+        letter-spacing: 0.1em;
+      }
+
+      .hero__tags {
+        gap: 8px;
+      }
+
+      .hero__tag {
+        padding: 5px 14px;
+        font-size: 0.75rem;
+      }
+
+      .hero__cta {
+        padding: 15px 36px;
+        font-size: 0.9rem;
+      }
+
+      /* Scale down triangles */
+      .tri--1  { width: 50px; }
+      .tri--2  { width: 70px; }
+      .tri--6  { width: 80px; }
+      .tri--7  { width: 55px; }
+      .tri--11 { width: 65px; }
+      .tri--12 { width: 45px; }
+
+      .section-about__title { font-size: 1.5rem; }
+      .section-about__desc { font-size: 0.85rem; padding: 0 8px; }
+      .section-about__blockquote { padding: 20px 20px; font-size: 0.82rem; margin: 0 8px; }
+      .about-tri--2 { width: 60px; }
+      .about-tri--3 { width: 40px; }
+      .about-tri--5 { display: none; }
+
+      .benefit { flex-direction: column; gap: 24px; margin-bottom: 56px; }
+      .benefit--reverse { flex-direction: column; }
+      .benefit__visual { width: 100%; max-width: 400px; margin: 0 auto; }
+      .benefit__number { font-size: 2rem; }
+      .benefit__heading { font-size: 1.2rem; }
+      .benefit__desc { font-size: 0.82rem; }
+      .mid-cta__text { font-size: 0.95rem; }
+      .mid-cta__btn { padding: 15px 36px; font-size: 0.88rem; }
+
+      .flow-cards { flex-wrap: wrap; gap: 0; }
+      .flow-item { flex: 0 0 48%; }
+      .flow-arrow { display: none; }
+      .flow-card__bg-number { font-size: 4rem; }
+      .flow-card__inner { min-height: auto; }
+      .flow-card__photo { height: 140px; }
+
+      .companies-grid { grid-template-columns: 1fr; max-width: 480px; }
+      .company-card { padding: 28px 24px 24px; }
+
+      .section-outline__title { font-size: 1.5rem; }
+      .outline-row { gap: 20px; }
+      .outline-row__label { width: 80px; font-size: 0.82rem; }
+      .outline-row__value { font-size: 0.82rem; }
+      .outline-date-tag { font-size: 0.76rem; padding: 3px 10px; }
+
+      .section-faq__title { font-size: 1.5rem; }
+
+      .final-cta__title { font-size: 1.4rem; }
+      .final-cta__subtitle { font-size: 1.05rem; }
+      .final-cta__btn { padding: 18px 44px; font-size: 0.95rem; }
+    }
+
+    @media (max-width: 520px) {
+      .flow-item { flex: 0 0 100%; }
+      .flow-card { padding-top: 32px; }
+      .flow-card__inner { min-height: auto; padding: 32px 20px 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero__content {
+        padding: 80px 14px 140px;
+      }
+
+      .hero__eyebrow {
+        font-size: 0.65rem;
+        margin-bottom: 14px;
+      }
+
+      .hero__pretitle {
+        font-size: 0.8rem;
+        margin-bottom: 18px;
+      }
+
+      .hero__tags {
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .hero__cta {
+        padding: 14px 30px;
+        font-size: 0.85rem;
+      }
+
+      /* Hide some triangles on very small screens */
+      .tri--3, .tri--5, .tri--9, .tri--10, .tri--13, .tri--15 {
+        display: none;
+      }
+    }
+
+    /* ========================================
+       RECRUITMENT BANNER (参加企業・募集中)
+    ======================================== */
+    .recruit-banner {
+      max-width: 960px;
+      margin: 0 auto 56px;
+      background: #ffffff;
+      border: 1.5px solid rgba(19,35,82,0.1);
+      border-radius: 16px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 24px rgba(19,35,82,0.07);
+    }
+
+    .recruit-banner__rotating-note {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(19,35,82,0.45);
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+
+    .recruit-banner__main {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      margin-bottom: 28px;
+    }
+
+    .recruit-banner__main .accent {
+      color: var(--orange);
+    }
+
+    .recruit-banner__date-block {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .recruit-banner__now-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      padding: 5px 18px;
+      border-radius: 50px;
+      text-transform: uppercase;
+    }
+
+    .recruit-banner__now-open::before {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .recruit-banner__date {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 900;
+      color: var(--orange);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .recruit-banner__date-sub {
+      font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+    }
+
+    .recruit-banner__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 44px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      border-radius: 50px;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(232,152,64,0.35);
+    }
+
+    .recruit-banner__cta:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(232,152,64,0.45);
+    }
+
+    @media (max-width: 768px) {
+      .recruit-banner {
+        padding: 36px 24px;
+      }
+      .recruit-banner__main {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* ========================================
+       VALUE / 参加後に得られるもの SECTION
+    ======================================== */
+    .section-value {
+      position: relative;
+      padding: 80px 24px 140px;
+      background: #ffffff;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .section-value__header {
+      margin-bottom: 56px;
+    }
+
+    .section-value__label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--navy);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .section-value__title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 840px;
+      margin: 0 auto 40px;
+    }
+
+    .value-item {
+      background: #f8f9fc;
+      border-radius: 12px;
+      padding: 32px 28px;
+      text-align: left;
+      border: 1px solid rgba(19, 35, 82, 0.07);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .value-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(19, 35, 82, 0.09);
+    }
+
+    .value-item__num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .value-item__title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+
+    .value-item__desc {
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.85;
+      color: #666;
+    }
+
+    .section-value__note {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #666;
+      letter-spacing: 0.03em;
+      margin-bottom: 0;
+      padding: 0 16px;
+    }
+
+    .section-value__diagonal {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      z-index: 8;
+      line-height: 0;
+    }
+
+    .section-value__diagonal svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 768px) {
+      .value-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+      .section-value__title { font-size: 1.5rem; }
+      .value-item { padding: 24px 20px; }
+    }
+
+    /* ========================================
+       MOBILE MENU OVERLAY
+    ======================================== */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 100%;
+      background: rgba(12, 26, 62, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 999;
+      padding: 24px;
+      transform: translateY(-10px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .mobile-menu.is-open {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu__links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-menu__links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transition: color 0.2s ease;
+    }
+
+    .mobile-menu__links a:hover {
+      color: var(--yellow);
+    }
+
+    .mobile-menu__cta {
+      display: inline-flex;
+      margin-top: 20px;
+      padding: 10px 28px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 50px;
+    }
+
+    /* ========================================
+       PROGRESS BAR
+    ======================================== */
+    #progress-bar {
+      position: fixed;
+      top: 64px;
+      left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--yellow));
+      z-index: 1999;
+      transition: width 0.08s linear;
+      border-radius: 0 2px 2px 0;
+      pointer-events: none;
+    }
+
+    /* ========================================
+       SCROLL DOWN ARROWS
+    ======================================== */
+    .scroll-arrow {
+      display: flex;
+      justify-content: center;
+      padding: 20px 0 4px;
+      position: relative;
+      z-index: 5;
+    }
+    .scroll-arrow a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      animation: scrollArrowBounce 2.2s ease-in-out infinite;
+    }
+    .scroll-arrow svg {
+      width: 32px;
+      height: 32px;
+      color: rgba(27,45,110,0.3);
+    }
+    @keyframes scrollArrowBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.35; }
+      50%       { transform: translateY(8px); opacity: 0.85; }
+    }
+
+    /* ========================================
+       SKIP COMPARISON DIAGRAM
+    ======================================== */
+    .skip-diagram {
+      max-width: 820px;
+      margin: 48px auto 56px;
+      padding: 28px 32px;
+      background: #f7f8fc;
+      border-radius: 14px;
+      border: 1px solid rgba(27,45,110,0.08);
+    }
+    .skip-diagram__eyebrow {
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--navy);
+      opacity: 0.38;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .skip-diagram__cols {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .skip-diagram__col { flex: 1; }
+    .skip-diagram__col-label {
+      display: block;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .skip-diagram__col--normal .skip-diagram__col-label { background: #e2e5ec; color: #999; }
+    .skip-diagram__col--meetup .skip-diagram__col-label { background: var(--orange); color: #fff; }
+    .skip-diagram__steps { display: flex; flex-direction: column; gap: 5px; }
+    .skip-diagram__step {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      position: relative;
+    }
+    .skip-diagram__col--normal .skip-diagram__step { background: #eaedf3; color: #bbb; }
+    .skip-diagram__col--normal .skip-diagram__step--skip { opacity: 0.38; }
+    .skip-diagram__col--normal .skip-diagram__step--skip::after {
+      content: '';
+      position: absolute;
+      left: 10px; right: 10px; top: 50%;
+      height: 1.5px;
+      background: #bbb;
+    }
+    .skip-diagram__col--meetup .skip-diagram__step {
+      background: rgba(232,152,64,0.1);
+      color: var(--navy-dark);
+      border: 1.5px solid rgba(232,152,64,0.28);
+    }
+    .skip-diagram__col--meetup .skip-diagram__step--highlight {
+      background: var(--orange);
+      color: #fff;
+      border-color: var(--orange);
+      box-shadow: 0 4px 14px rgba(232,152,64,0.4);
+    }
+    .skip-diagram__dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .skip-diagram__col--normal .skip-diagram__dot { background: #ccc; }
+    .skip-diagram__col--meetup .skip-diagram__dot { background: var(--orange); }
+    .skip-diagram__col--meetup .skip-diagram__step--highlight .skip-diagram__dot { background: #fff; }
+    .skip-diagram__mid { display: flex; align-items: center; justify-content: center; width: 30px; flex-shrink: 0; }
+    .skip-diagram__mid svg { width: 22px; height: 22px; }
+
+
+    /* ========================================
+       PICTOGRAM COMPARE SECTION
+    ======================================== */
+    .section-compare {
+      background: #fff;
+      padding: 72px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-compare__header { text-align: center; margin-bottom: 36px; }
+    .section-compare__eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .section-compare__title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.04em;
+    }
+    .compare-cols {
+      display: flex;
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+      align-items: stretch;
+    }
+    .compare-col { flex: 1; border-radius: 18px; padding: 32px 24px 28px; text-align: center; }
+    .compare-col--bad { background: #f4f5f8; border: 2px solid #dde0e8; }
+    .compare-col--good {
+      background: linear-gradient(140deg, rgba(27,45,110,0.04) 0%, rgba(232,152,64,0.07) 100%);
+      border: 2px solid rgba(232,152,64,0.3);
+    }
+    .compare-col__badge {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      padding: 4px 14px; border-radius: 20px; margin-bottom: 20px;
+    }
+    .compare-col--bad .compare-col__badge { background: #dde0e8; color: #aaa; }
+    .compare-col--good .compare-col__badge { background: var(--orange); color: #fff; }
+    .compare-col__picto { width: 100%; display: block; margin: 0 auto 20px; }
+    .compare-col__title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .compare-col--bad .compare-col__title { color: #bbb; }
+    .compare-col--good .compare-col__title { color: var(--navy-dark); }
+    .compare-col__desc { font-size: 0.82rem; font-weight: 500; line-height: 1.75; }
+    .compare-col--bad .compare-col__desc { color: #c0c4cc; }
+    .compare-col--good .compare-col__desc { color: var(--navy); }
+    .compare-vs { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; }
+    .compare-vs span { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 900; color: var(--navy); opacity: 0.18; }
+
+    /* ========================================
+       FLOW HORIZONTAL TIMELINE
+    ======================================== */
+    .flow-timeline {
+      max-width: 680px;
+      margin: 36px auto 44px;
+      padding: 32px 28px 28px;
+      background: rgba(27,45,110,0.03);
+      border-radius: 16px;
+    }
+    .flow-timeline__items {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+    }
+    /* Connecting gradient line */
+    .flow-timeline__items::before {
+      content: '';
+      position: absolute;
+      top: 9px; /* half of dot size */
+      left: 9px;
+      right: 9px;
+      height: 2px;
+      background: var(--orange);
+    }
+    .flow-timeline__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+    .flow-timeline__dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2.5px solid var(--orange);
+      background: var(--orange);
+      box-shadow: 0 0 8px rgba(232,152,64,0.35);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .flow-timeline__time {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--navy);
+      opacity: 0.42;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .flow-timeline__name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+    }
+    .flow-timeline__sub {
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: var(--navy);
+      opacity: 0.52;
+      margin-top: 3px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 600px) {
+      .skip-diagram__cols { flex-direction: column; }
+      .skip-diagram__mid { width: 100%; justify-content: center; }
+      .compare-cols { flex-direction: column; }
+      .compare-vs { width: 100%; height: 24px; }
+    }
+
+    /* ========================================
+       FITCHECK CARD
+    ======================================== */
+    .section-fitcheck {
+      background: #fff;
+      padding: 0 24px 72px;
+    }
+    .fitcheck-card {
+      max-width: 620px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(27,45,110,0.03) 0%, rgba(232,152,64,0.07) 100%);
+      border: 1.5px solid rgba(232,152,64,0.28);
+      border-radius: 20px;
+      padding: 36px 44px 40px;
+    }
+    .fitcheck-card__eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .fitcheck-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .fitcheck-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      line-height: 1.55;
+    }
+    .fitcheck-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ========================================
+       HOW TO JOIN (STEPS)
+    ======================================== */
+    .section-steps {
+      background: #f4f5fb;
+      padding: 80px 24px 88px;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-steps__header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-steps__eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      color: var(--navy);
+      opacity: 0.38;
+      margin-bottom: 10px;
+    }
+    .section-steps__title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      letter-spacing: 0.03em;
+    }
+    .steps-list {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 10px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .step-item {
+      flex: 1;
+      text-align: center;
+      padding: 28px 18px 24px;
+      background: #fff;
+      border-radius: 16px;
+      border: 1.5px solid rgba(27,45,110,0.07);
+      box-shadow: 0 2px 14px rgba(27,45,110,0.06);
+    }
+    .step-item__connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0 2px;
+      color: var(--orange);
+      font-size: 1.3rem;
+      opacity: 0.55;
+      margin-top: 44px;
+    }
+    .step-item__num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+    .step-item__title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .step-item__desc {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--navy);
+      opacity: 0.6;
+      line-height: 1.7;
+    }
+
+    /* ========================================
+       SCROLL FADE-IN ANIMATION
+    ======================================== */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in-up[data-delay="1"] { transition-delay: 0.08s; }
+    .fade-in-up[data-delay="2"] { transition-delay: 0.18s; }
+    .fade-in-up[data-delay="3"] { transition-delay: 0.28s; }
+
+    @media (max-width: 640px) {
+      .steps-list { flex-direction: column; }
+      .step-item__connector { margin-top: 0; transform: rotate(90deg); }
+      .fitcheck-card { padding: 28px 22px 32px; }
+      .section-steps__title { font-size: 1.4rem; }
+    }
+
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <!-- ============ HEADER / NAVIGATION ============ -->
+  <header class="header">
+    <nav class="nav">
+      <a href="#" class="nav__logo">
+        <svg class="nav__logo-mark" width="34" height="34" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1b2d6e"/>
+          <path d="M7,23 L7,10 L16,18 L25,10 L25,23" stroke="#e89840" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="10" y="24" width="12" height="2.5" rx="1.25" fill="#e89840" opacity="0.55"/>
+        </svg>
+        <span class="nav__logo-text">
+          <span class="logo-ja">早期内定</span>
+          <span class="logo-en">meetup</span>
+        </span>
+      </a>
+
+      <ul class="nav__links">
+        <li><a href="#about">ABOUTとは</a></li>
+        <li><a href="#benefits">3つのメリット</a></li>
+        <li><a href="#flow">イベントの流れ</a></li>
+        <li><a href="#companies">参加企業</a></li>
+        <li><a href="#value">参加の価値</a></li>
+        <li><a href="#outline">開催概要</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav__cta-group">
+        <a href="https://cheercareer.jp/events/441#cancel-scroll" class="nav__cta nav__cta--primary">15名枠に申し込む</a>
+        <a href="#outline" class="nav__cta nav__cta--outline">開催概要</a>
+      </div>
+
+      <button class="nav__hamburger" id="js-hamburger" aria-label="メニュー">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="js-mobile-menu">
+    <ul class="mobile-menu__links">
+      <li><a href="#about">ABOUTとは</a></li>
+      <li><a href="#benefits">3つのメリット</a></li>
+      <li><a href="#flow">イベントの流れ</a></li>
+      <li><a href="#companies">参加企業</a></li>
+      <li><a href="#outline">開催概要</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="https://cheercareer.jp/events/441#cancel-scroll" class="mobile-menu__cta">15名枠に申し込む</a>
+  </div>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section class="hero">
+
+    <!-- Background Watermark -->
+    <div class="hero__watermark">SHOW YOUR PASSION</div>
+
+    <!-- ---- Decorative Floating Triangles ---- -->
+
+    <!-- White -->
+    <div class="tri tri--1">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(255,255,255,0.12)"/></svg>
+    </div>
+    <!-- Orange -->
+    <div class="tri tri--2">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.22)"/></svg>
+    </div>
+    <!-- Small white -->
+    <div class="tri tri--3">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(255,255,255,0.18)"/></svg>
+    </div>
+    <!-- Orange light -->
+    <div class="tri tri--4">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.16)"/></svg>
+    </div>
+    <!-- Navy -->
+    <div class="tri tri--5">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.18)"/></svg>
+    </div>
+    <!-- Large navy -->
+    <div class="tri tri--6">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.12)"/></svg>
+    </div>
+    <!-- Orange medium -->
+    <div class="tri tri--7">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.18)"/></svg>
+    </div>
+    <!-- White -->
+    <div class="tri tri--8">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(255,255,255,0.2)"/></svg>
+    </div>
+    <!-- Tiny white -->
+    <div class="tri tri--9">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(255,255,255,0.25)"/></svg>
+    </div>
+    <!-- Medium white -->
+    <div class="tri tri--10">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(255,255,255,0.14)"/></svg>
+    </div>
+    <!-- Large orange pale -->
+    <div class="tri tri--11">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.14)"/></svg>
+    </div>
+    <!-- Navy light -->
+    <div class="tri tri--12">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.15)"/></svg>
+    </div>
+    <!-- Small navy -->
+    <div class="tri tri--13">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.2)"/></svg>
+    </div>
+    <!-- Inverted white -->
+    <div class="tri tri--14">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(255,255,255,0.1)"/></svg>
+    </div>
+    <!-- Small orange -->
+    <div class="tri tri--15">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.15)"/></svg>
+    </div>
+
+    <!-- ---- Hero Content ---- -->
+    <div class="hero__content">
+      <p class="hero__eyebrow">FOR 2028 GRADUATES &nbsp;·&nbsp; TOP UNIVERSITIES LIMITED</p>
+      <p class="hero__pretitle">28卒、上位校限定。</p>
+
+      <h1 class="hero__title">
+        <span class="hero__title-jp">早期内定</span>
+        <span class="hero__title-en">meetup</span>
+      </h1>
+
+      <p class="hero__subtitle">採用担当者から個別評価を受けて、5,000円もらえる。</p>
+      <p class="hero__subtitle2">合同説明会では誰もあなた個人を見ない。ここは違う。<br>人事が一人ひとりと向き合う、15〜20名限定の座談会。</p>
+
+      <div class="hero__tags">
+        <span class="hero__tag">15〜20名限定</span>
+        <span class="hero__tag">支援金5,000円支給</span>
+        <span class="hero__tag">選考スキップ可能</span>
+      </div>
+
+      <a href="https://cheercareer.jp/events/441#cancel-scroll" class="hero__cta">
+        15名枠に申し込む
+      </a>
+      <p class="hero__cta-note">各回先着順で枠をご用意しております。</p>
+    </div>
+
+    <!-- ---- Bottom Transition Bridging Triangles ---- -->
+
+    <!-- Large navy triangle (bottom-left) -->
+    <div class="hero__bridge-tri hero__bridge-tri--1">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+        <polygon points="0,40 200,300 0,300" fill="var(--navy-deep)" opacity="0.7"/>
+      </svg>
+    </div>
+
+    <!-- Medium orange triangle -->
+    <div class="hero__bridge-tri hero__bridge-tri--2">
+      <svg viewBox="0 0 200 200" preserveAspectRatio="none">
+        <polygon points="100,0 200,200 0,200" fill="rgba(232,152,64,0.2)"/>
+      </svg>
+    </div>
+
+    <!-- Right side navy triangle -->
+    <div class="hero__bridge-tri hero__bridge-tri--3">
+      <svg viewBox="0 0 300 200" preserveAspectRatio="none">
+        <polygon points="150,0 300,200 0,200" fill="rgba(27,45,110,0.15)"/>
+      </svg>
+    </div>
+
+    <!-- ---- Diagonal SVG ---- -->
+    <div class="hero__diagonal">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,0 1440,140 1440,140 0,140" fill="#faf7f1"/>
+      </svg>
+    </div>
+
+  </section>
+
+  <!-- ============ ABOUT SECTION ============ -->
+  <section class="section-about" id="about">
+
+    <!-- Decorative triangles -->
+    <div class="about-tri about-tri--1">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.3)"/></svg>
+    </div>
+    <div class="about-tri about-tri--2">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.15)"/></svg>
+    </div>
+    <div class="about-tri about-tri--3">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.5)"/></svg>
+    </div>
+    <div class="about-tri about-tri--4">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.2)"/></svg>
+    </div>
+    <div class="about-tri about-tri--5">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.15)"/></svg>
+    </div>
+    <div class="about-tri about-tri--6">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(255,255,255,0.0)"/><polygon points="50,5 95,95 5,95" stroke="rgba(232,152,64,0.25)" stroke-width="2" fill="none"/></svg>
+    </div>
+
+    <p class="section-about__label">A B O U T</p>
+    <h2 class="section-about__title">早期内定meetupとは</h2>
+
+    <p class="section-about__desc">
+      早期内定meetupは、東大・早慶など上位校の28卒学生だけが参加できる少人数制の座談会です。企業から直接フィードバックがもらえて、<span class="highlight">1次面接・Webテスト免除の特別選考ルート</span>も。
+    </p>
+
+    <div class="scroll-arrow">
+      <a href="#benefits">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </div>
+
+    <!-- Diagonal transition to benefits section (direction B) -->
+    <div class="section-about__diagonal">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,140 1440,0 1440,140 0,140" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ FIT CHECK CARD ============ -->
+  <section class="section-fitcheck">
+    <div class="fitcheck-card fade-in-up">
+      <p class="fitcheck-card__eyebrow">こんな人が向いています</p>
+      <ul class="fitcheck-list">
+        <li class="fitcheck-item">
+          <span class="fitcheck-icon">✔</span>
+          合同説明会で自分が埋もれている、と感じている
+        </li>
+        <li class="fitcheck-item">
+          <span class="fitcheck-icon">✔</span>
+          Webテスト・一次面接を省いて、選考を早く進めたい
+        </li>
+        <li class="fitcheck-item">
+          <span class="fitcheck-icon">✔</span>
+          企業から「自分がどう見えているか」を率直に知りたい
+        </li>
+        <li class="fitcheck-item">
+          <span class="fitcheck-icon">✔</span>
+          就活の出遅れを感じており、スタートダッシュを切りたい
+        </li>
+        <li class="fitcheck-item">
+          <span class="fitcheck-icon">✔</span>
+          人事と深く話せる場が、今の就活に足りないと思っている
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE: 合説 vs Meetup ============ -->
+  <section class="section-compare">
+    <div class="section-compare__header">
+      <p class="section-compare__eyebrow">W H Y &nbsp; M E E T U P</p>
+      <h2 class="section-compare__title">合同説明会とは、<span style="color:var(--orange)">密度が違う。</span></h2>
+    </div>
+    <div class="compare-cols">
+
+      <!-- 合説 (BAD) -->
+      <div class="compare-col compare-col--bad">
+        <span class="compare-col__badge">合同説明会</span>
+        <svg class="compare-col__picto" viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <!-- Room outline -->
+          <rect x="8" y="8" width="244" height="134" rx="6" fill="none" stroke="#b0b6c8" stroke-width="1.5"/>
+          <!-- Stage platform -->
+          <rect x="82" y="14" width="96" height="26" rx="3" fill="#d0d4e0"/>
+          <!-- Speaker — clean silhouette (head + shoulders) -->
+          <circle cx="130" cy="21" r="6" fill="#686e86"/>
+          <path d="M121,29 a 9,7 0 0 1 18,0 Z" fill="#686e86"/>
+          <!-- Distance indicator -->
+          <line x1="130" y1="42" x2="130" y2="58" stroke="#b0b6c8" stroke-width="1" stroke-dasharray="3,2"/>
+          <!-- Audience: head + shoulder silhouettes (rows from behind) -->
+          <!-- Row 1 -->
+          <g fill="#7a8099">
+            <circle cx="30"  cy="70" r="6"/> <path d="M22,78 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="58"  cy="70" r="6"/> <path d="M50,78 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="86"  cy="70" r="6"/> <path d="M78,78 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="114" cy="70" r="6"/> <path d="M106,78 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="142" cy="70" r="6"/> <path d="M134,78 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="170" cy="70" r="6"/> <path d="M162,78 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="198" cy="70" r="6"/> <path d="M190,78 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="226" cy="70" r="6"/> <path d="M218,78 a 8,6 0 0 1 16,0 Z"/>
+          </g>
+          <!-- Row 2 -->
+          <g fill="#6a7090">
+            <circle cx="30"  cy="96" r="6"/> <path d="M22,104 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="58"  cy="96" r="6"/> <path d="M50,104 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="86"  cy="96" r="6"/> <path d="M78,104 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="114" cy="96" r="6"/> <path d="M106,104 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="142" cy="96" r="6"/> <path d="M134,104 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="170" cy="96" r="6"/> <path d="M162,104 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="198" cy="96" r="6"/> <path d="M190,104 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="226" cy="96" r="6"/> <path d="M218,104 a 8,6 0 0 1 16,0 Z"/>
+          </g>
+          <!-- Row 3 -->
+          <g fill="#5a607e">
+            <circle cx="30"  cy="120" r="6"/> <path d="M22,128 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="58"  cy="120" r="6"/> <path d="M50,128 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="86"  cy="120" r="6"/> <path d="M78,128 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="114" cy="120" r="6"/> <path d="M106,128 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="142" cy="120" r="6"/> <path d="M134,128 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="170" cy="120" r="6"/> <path d="M162,128 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="198" cy="120" r="6"/> <path d="M190,128 a 8,6 0 0 1 16,0 Z"/>
+            <circle cx="226" cy="120" r="6"/> <path d="M218,128 a 8,6 0 0 1 16,0 Z"/>
+          </g>
+        </svg>
+        <p class="compare-col__title">あなたは大勢のうちの一人。</p>
+        <p class="compare-col__desc">個別で話を聞くことができない。<br>評価してもらえない。</p>
+      </div>
+
+      <div class="compare-vs"><span>VS</span></div>
+
+      <!-- Meetup (GOOD) -->
+      <div class="compare-col compare-col--good">
+        <span class="compare-col__badge">早期内定meetup</span>
+        <svg class="compare-col__picto" viewBox="0 0 260 162" xmlns="http://www.w3.org/2000/svg">
+          <!-- Table (oval) -->
+          <ellipse cx="130" cy="84" rx="50" ry="26" fill="rgba(232,152,64,0.1)" stroke="#e89840" stroke-width="1.5"/>
+
+          <!-- HR person (orange, top-center) -->
+          <circle cx="130" cy="26" r="9" fill="#e89840"/>
+          <path d="M118,36 a 12,10 0 0 1 24,0 Z" fill="#e89840"/>
+          <!-- HR label badge -->
+          <text x="130" y="55" text-anchor="middle" font-size="8" fill="#e89840" font-weight="700" font-family="sans-serif" letter-spacing="0.05em">人 事</text>
+          <!-- HR to table line -->
+          <line x1="130" y1="46" x2="130" y2="58" stroke="#e89840" stroke-width="1" stroke-dasharray="3,2" opacity="0.35"/>
+
+          <!-- Speech bubble -->
+          <rect x="147" y="14" width="52" height="18" rx="5" fill="#e89840" opacity="0.9"/>
+          <polygon points="147,22 140,27 148,27" fill="#e89840" opacity="0.9"/>
+          <text x="173" y="27" text-anchor="middle" font-size="7.5" fill="white" font-weight="700" font-family="sans-serif">率直に評価</text>
+
+          <!-- Attention lines (HR to students, subtle) -->
+          <line x1="122" y1="43" x2="88" y2="106" stroke="#e89840" stroke-width="1" stroke-dasharray="4,3" opacity="0.2"/>
+          <line x1="130" y1="46" x2="130" y2="110" stroke="#e89840" stroke-width="1" stroke-dasharray="4,3" opacity="0.2"/>
+          <line x1="138" y1="43" x2="172" y2="106" stroke="#e89840" stroke-width="1" stroke-dasharray="4,3" opacity="0.2"/>
+
+          <!-- Student 1 (bottom left) — clean silhouette -->
+          <circle cx="80" cy="116" r="8" fill="#1b2d6e" opacity="0.8"/>
+          <path d="M68,126 a 12,9 0 0 1 24,0 Z" fill="#1b2d6e" opacity="0.5"/>
+          <!-- to table -->
+          <line x1="89" y1="110" x2="100" y2="100" stroke="#1b2d6e" stroke-width="1" stroke-dasharray="3,2" opacity="0.25"/>
+
+          <!-- Student 2 (bottom center) — clean silhouette -->
+          <circle cx="130" cy="124" r="8" fill="#1b2d6e" opacity="0.8"/>
+          <path d="M118,134 a 12,9 0 0 1 24,0 Z" fill="#1b2d6e" opacity="0.5"/>
+          <!-- to table -->
+          <line x1="130" y1="116" x2="130" y2="110" stroke="#1b2d6e" stroke-width="1" stroke-dasharray="3,2" opacity="0.25"/>
+
+          <!-- Student 3 (bottom right) — clean silhouette -->
+          <circle cx="180" cy="116" r="8" fill="#1b2d6e" opacity="0.8"/>
+          <path d="M168,126 a 12,9 0 0 1 24,0 Z" fill="#1b2d6e" opacity="0.5"/>
+          <!-- to table -->
+          <line x1="171" y1="110" x2="160" y2="100" stroke="#1b2d6e" stroke-width="1" stroke-dasharray="3,2" opacity="0.25"/>
+        </svg>
+        <p class="compare-col__title">あなたに意識が向く、3時間。</p>
+        <p class="compare-col__desc">人事と1対1で向き合う。<br>個別に特化したFBをもらえる。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ THREE BENEFITS ============ -->
+  <section class="section-benefits" id="benefits">
+
+    <!-- Decorative triangles -->
+    <div class="benefits-tri benefits-tri--1">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.2)"/></svg>
+    </div>
+    <div class="benefits-tri benefits-tri--2">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.12)"/></svg>
+    </div>
+    <div class="benefits-tri benefits-tri--3">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.18)"/></svg>
+    </div>
+    <div class="benefits-tri benefits-tri--4">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.15)"/></svg>
+    </div>
+    <div class="benefits-tri benefits-tri--5">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.18)"/></svg>
+    </div>
+    <div class="benefits-tri benefits-tri--6">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.15)"/></svg>
+    </div>
+    <div class="benefits-tri benefits-tri--7">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(255,255,255,0.0)"/><polygon points="50,5 95,95 5,95" stroke="rgba(232,152,64,0.2)" stroke-width="2" fill="none"/></svg>
+    </div>
+    <div class="benefits-tri benefits-tri--8">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.1)"/></svg>
+    </div>
+
+    <div class="section-benefits__header">
+      <p class="section-benefits__label">W H Y &nbsp; T H I S &nbsp; E V E N T</p>
+      <h2 class="section-benefits__title">このイベントで<br><span class="accent">得られる、3つのこと。</span></h2>
+    </div>
+
+    <!-- Benefit 01 -->
+    <div class="benefit">
+      <div class="benefit__text">
+        <p class="benefit__number">01</p>
+        <h3 class="benefit__heading">プロと向き合い、自分だけの「勝ち筋」を確信に変える。</h3>
+        <p class="benefit__desc">1対1の深い対話から、社会に通用するあなたの強みが鮮明になります。現場を熟知した人事が、その場で贈る具体的なフィードバック。<strong>次の選考で武器になる「あなただけの改善票」を、その手に。</strong></p>
+      </div>
+      <div class="benefit__visual benefit__visual--1">
+        <img src="当日写真一覧/DSC08177.JPG" alt="個別フィードバック">
+      </div>
+    </div>
+
+    <!-- Benefit 02 -->
+    <div class="benefit benefit--reverse">
+      <div class="benefit__text">
+        <p class="benefit__number">02</p>
+        <h3 class="benefit__heading">参加するだけで、5,000円。</h3>
+        <p class="benefit__desc">交通費も、スーツ代も、カフェ代も。就活の「持ち出し」をゼロに。企業側の採用意欲が高く、優秀な学生に会うための費用を還元しているから、あなたの負担はありません。<strong>友人紹介でさらに＋5,000円。</strong></p>
+      </div>
+      <div class="benefit__visual benefit__visual--2">
+        <img src="当日写真一覧/DSC08215.JPG" alt="就活支援金5000円支給">
+      </div>
+    </div>
+
+    <!-- Benefit 03 -->
+    <div class="benefit">
+      <div class="benefit__text">
+        <p class="benefit__number">03</p>
+        <h3 class="benefit__heading">「書類・Webテスト・一次面接」を丸ごとカット。</h3>
+        <p class="benefit__desc">人事の目に留まれば、いきなり二次面接へ。<strong>無駄な選考プロセスをショートカットできます。</strong></p>
+      </div>
+      <div class="benefit__visual benefit__visual--3">
+        <img src="当日写真一覧/_C8A2469.JPG" alt="Webテスト・一次面接スキップ">
+      </div>
+    </div>
+
+    <!-- Skip Comparison Diagram -->
+    <div class="skip-diagram">
+      <p class="skip-diagram__eyebrow">通常ルート &nbsp;vs&nbsp; Meetupルート</p>
+      <div class="skip-diagram__cols">
+        <div class="skip-diagram__col skip-diagram__col--normal">
+          <span class="skip-diagram__col-label">通常の就活フロー</span>
+          <div class="skip-diagram__steps">
+            <div class="skip-diagram__step"><span class="skip-diagram__dot"></span>エントリー・書類選考</div>
+            <div class="skip-diagram__step skip-diagram__step--skip"><span class="skip-diagram__dot"></span>Webテスト</div>
+            <div class="skip-diagram__step skip-diagram__step--skip"><span class="skip-diagram__dot"></span>一次面接</div>
+            <div class="skip-diagram__step"><span class="skip-diagram__dot"></span>二次面接</div>
+            <div class="skip-diagram__step"><span class="skip-diagram__dot"></span>最終面接 → 内定</div>
+          </div>
+        </div>
+        <div class="skip-diagram__mid">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#e89840" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="skip-diagram__col skip-diagram__col--meetup">
+          <span class="skip-diagram__col-label">Meetupルート</span>
+          <div class="skip-diagram__steps">
+            <div class="skip-diagram__step skip-diagram__step--highlight"><span class="skip-diagram__dot"></span>早期内定meetup参加</div>
+            <div class="skip-diagram__step"><span class="skip-diagram__dot"></span>二次面接からスタート</div>
+            <div class="skip-diagram__step"><span class="skip-diagram__dot"></span>最終面接 → 内定</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============ MID CTA ============ -->
+  <div class="mid-cta">
+    <p class="mid-cta__text">他の説明会では<span class="highlight">得られない体験が、ここにあります。</span></p>
+    <a href="https://cheercareer.jp/events/441#cancel-scroll" class="mid-cta__btn">特別選考に進む</a>
+
+    <div class="scroll-arrow">
+      <a href="#flow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </div>
+
+    <!-- Diagonal transition to flow section -->
+    <div class="mid-cta__diagonal">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,0 1440,140 1440,140 0,140" fill="#edf1f8"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============ FLOW THE EVENT ============ -->
+  <section class="section-flow" id="flow">
+
+    <!-- Decorative triangles -->
+    <div class="flow-tri flow-tri--1">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.18)"/></svg>
+    </div>
+    <div class="flow-tri flow-tri--2">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.12)"/></svg>
+    </div>
+    <div class="flow-tri flow-tri--3">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.15)"/></svg>
+    </div>
+
+    <div class="section-flow__header">
+      <p class="section-flow__label">F L O W &nbsp; O F &nbsp; T H E &nbsp; E V E N T</p>
+      <h2 class="section-flow__title">イベントの流れ</h2>
+    </div>
+    <p class="section-flow__subtitle">14:00〜17:00 の3時間で、就活観が変わる。</p>
+
+    <!-- Flow Horizontal Timeline -->
+    <div class="flow-timeline">
+      <div class="flow-timeline__items">
+        <div class="flow-timeline__item">
+          <div class="flow-timeline__dot"></div>
+          <span class="flow-timeline__time">14:00</span>
+          <span class="flow-timeline__name">自己紹介</span>
+          <span class="flow-timeline__sub">ウォームアップ</span>
+        </div>
+        <div class="flow-timeline__item">
+          <div class="flow-timeline__dot"></div>
+          <span class="flow-timeline__time">14:30</span>
+          <span class="flow-timeline__name">企業紹介</span>
+          <span class="flow-timeline__sub">情報収集</span>
+        </div>
+        <div class="flow-timeline__item">
+          <div class="flow-timeline__dot"></div>
+          <span class="flow-timeline__time">15:00</span>
+          <span class="flow-timeline__name">企業別座談会</span>
+          <span class="flow-timeline__sub">対話・深掘り</span>
+        </div>
+        <div class="flow-timeline__item">
+          <div class="flow-timeline__dot"></div>
+          <span class="flow-timeline__time">16:00</span>
+          <span class="flow-timeline__name">個別FB</span>
+          <span class="flow-timeline__sub">フィードバック受取</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-cards">
+
+      <!-- Flow 1 -->
+      <div class="flow-item">
+        <div class="flow-card">
+          <span class="flow-card__bg-number">1</span>
+          <div class="flow-card__inner">
+            <div class="flow-card__photo">
+              <img src="当日写真一覧/Vol.2_座談会写真2.png" alt="学生自己紹介">
+            </div>
+            <div class="flow-card__body">
+              <p class="flow-card__step">Flow 1</p>
+              <h3 class="flow-card__heading">学生自己紹介</h3>
+              <p class="flow-card__desc">1人1分程度で自己紹介。企業人事があなたのことを把握した状態でスタートします。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#b0bec5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- Flow 2 -->
+      <div class="flow-item">
+        <div class="flow-card">
+          <span class="flow-card__bg-number">2</span>
+          <div class="flow-card__inner">
+            <div class="flow-card__photo">
+              <img src="当日写真一覧/DSC08136.JPG" alt="企業紹介">
+            </div>
+            <div class="flow-card__body">
+              <p class="flow-card__step">Flow 2</p>
+              <h3 class="flow-card__heading">企業紹介</h3>
+              <p class="flow-card__desc">各社5分の企業プレゼン。事業内容・カルチャー・求める人材像を人事から直接聞けます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#b0bec5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- Flow 3 -->
+      <div class="flow-item">
+        <div class="flow-card">
+          <span class="flow-card__bg-number">3</span>
+          <div class="flow-card__inner">
+            <div class="flow-card__photo">
+              <img src="当日写真一覧/_C8A2534.JPG" alt="企業別座談会">
+            </div>
+            <div class="flow-card__body">
+              <p class="flow-card__step">Flow 3</p>
+              <h3 class="flow-card__heading">企業別座談会</h3>
+              <p class="flow-card__desc">各社15分×複数回転。少人数だからこそ実現する、双方向の対話。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#b0bec5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- Flow 4 -->
+      <div class="flow-item">
+        <div class="flow-card">
+          <span class="flow-card__bg-number">4</span>
+          <div class="flow-card__inner">
+            <div class="flow-card__photo">
+              <img src="当日写真一覧/_C8A2651.JPG" alt="個別フィードバック">
+            </div>
+            <div class="flow-card__body">
+              <p class="flow-card__step">Flow 4</p>
+              <h3 class="flow-card__heading">個別フィードバック</h3>
+              <p class="flow-card__desc">座談会終了後、各企業の人事からあなたへ個別にフィードバックを送付。第一印象・強み・改善点がその場で言語化されます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="#b0bec5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- Flow 5 -->
+      <div class="flow-item">
+        <div class="flow-card">
+          <span class="flow-card__bg-number">5</span>
+          <div class="flow-card__inner">
+            <div class="flow-card__photo">
+              <img src="当日写真一覧/DSC08177.JPG" alt="企業によるピックアップ">
+            </div>
+            <div class="flow-card__body">
+              <p class="flow-card__step">After</p>
+              <h3 class="flow-card__heading">企業によるピックアップ</h3>
+              <p class="flow-card__desc">各企業が応募情報・当日の自己紹介・座談会の印象をもとに気になる学生を数名ピックアップ。選ばれた場合、Webテスト・一次面接なしで次の選考へ進めます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="scroll-arrow">
+      <a href="#companies">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </div>
+
+    <!-- Diagonal transition to companies section (direction B) -->
+    <div class="section-flow__diagonal">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,140 1440,0 1440,140 0,140" fill="#faf7f1"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ PARTICIPATING COMPANIES ============ -->
+  <section class="section-companies" id="companies">
+
+    <!-- Decorative triangles -->
+    <div class="companies-tri companies-tri--1">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.2)"/></svg>
+    </div>
+    <div class="companies-tri companies-tri--2">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.12)"/></svg>
+    </div>
+    <div class="companies-tri companies-tri--3">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.15)"/></svg>
+    </div>
+    <div class="companies-tri companies-tri--4">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.15)"/></svg>
+    </div>
+
+    <div class="section-companies__header">
+      <p class="section-companies__label">P A R T I C I P A T I N G &nbsp; C O M P A N I E S</p>
+      <h2 class="section-companies__title">参加企業</h2>
+    </div>
+
+    <div class="companies-grid">
+
+      <div class="company-card">
+        <div class="company-card__logo">
+          <div class="company-card__logo-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+            <span>LOGO</span>
+          </div>
+        </div>
+        <div class="company-card__body">
+          <h3 class="company-card__name">レバレジーズ</h3>
+          <p class="company-card__desc">IT・医療・介護など40以上のサービスを展開する年商1,000億円超の独立資本メガベンチャー。</p>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="company-card__logo">
+          <div class="company-card__logo-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+            <span>LOGO</span>
+          </div>
+        </div>
+        <div class="company-card__body">
+          <h3 class="company-card__name">Senjin Holdings</h3>
+          <p class="company-card__desc">平均年齢22歳の学生起業家集団が運営。SEOコンサル・メディア・広告事業を手がけるWebマーケティング企業。</p>
+        </div>
+      </div>
+
+      <div class="company-card">
+        <div class="company-card__logo">
+          <div class="company-card__logo-placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+            <span>LOGO</span>
+          </div>
+        </div>
+        <div class="company-card__body">
+          <h3 class="company-card__name">L&amp;E Group</h3>
+          <p class="company-card__desc">成果報酬型プラットフォーム「Link-AG」を主軸に、一人当たり売上高2億円を誇る急成長デジタルマーケティング企業。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="section-companies__note">※ 追加企業は決定次第お知らせします</p>
+
+    <!-- 募集中バナー -->
+    <div class="recruit-banner">
+      <p class="recruit-banner__rotating-note">参加企業は毎回入れ替わります</p>
+      <p class="recruit-banner__main">次回、<span class="accent">3月21日（土）</span>の<br>参加者を受け付けています。</p>
+      <div class="recruit-banner__date-block">
+        <span class="recruit-banner__now-open">Now Open</span>
+        <span class="recruit-banner__date">3/21</span>
+        <span class="recruit-banner__date-sub">（土）14:00〜17:00 &nbsp;·&nbsp; 先着順で受付中</span>
+        <a href="https://cheercareer.jp/events/441#cancel-scroll" class="recruit-banner__cta">この回に申し込む →</a>
+      </div>
+    </div>
+
+    <!-- Diagonal transition to next section (direction A) -->
+    <div class="section-companies__diagonal">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,0 1440,140 1440,140 0,140" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ============ OUTLINE | 開催概要 ============ -->
+  <section class="section-outline" id="outline">
+    <!-- Decorative triangles -->
+    <div class="section-outline__tri" style="top:6%;left:2%;border-left:54px solid transparent;border-right:54px solid transparent;border-bottom:92px solid rgba(19,35,82,1);opacity:.06;"></div>
+    <div class="section-outline__tri" style="top:18%;right:3%;border-left:38px solid transparent;border-right:38px solid transparent;border-bottom:66px solid rgba(232,152,64,1);opacity:.18;"></div>
+    <div class="section-outline__tri" style="top:52%;left:4%;border-left:28px solid transparent;border-right:28px solid transparent;border-bottom:48px solid rgba(232,152,64,1);opacity:.12;"></div>
+    <div class="section-outline__tri" style="bottom:20%;right:2%;border-left:48px solid transparent;border-right:48px solid transparent;border-bottom:82px solid rgba(19,35,82,1);opacity:.07;"></div>
+    <div class="section-outline__tri" style="bottom:10%;left:6%;border-left:32px solid transparent;border-right:32px solid transparent;border-bottom:56px solid rgba(19,35,82,1);opacity:.05;"></div>
+
+    <div class="section-outline__header">
+      <p class="section-outline__label">O U T L I N E</p>
+      <h2 class="section-outline__title">開催概要</h2>
+    </div>
+
+    <div class="outline-table">
+      <div class="outline-row">
+        <div class="outline-row__label">開催日時</div>
+        <div class="outline-row__value">
+          <div class="outline-dates">
+            <span class="outline-date-tag">3/21（土）14:00-17:00</span>
+            <span class="outline-date-tag">3/28（土）14:00-17:00</span>
+            <span class="outline-date-tag">4/4（土）18:00-21:00</span>
+            <span class="outline-date-tag">4/11（土）18:00-21:00</span>
+            <span class="outline-date-tag">4/19（日）18:00-21:00</span>
+            <span class="outline-date-tag">5/9（土）18:00-21:00</span>
+            <span class="outline-date-tag">5/16（土）18:00-21:00</span>
+            <span class="outline-date-tag">5/23（土）18:00-21:00</span>
+            <span class="outline-date-tag">5/30（土）18:00-21:00</span>
+            <span class="outline-date-tag">6/6（土）18:00-21:00</span>
+            <span class="outline-date-tag">6/13（土）18:00-21:00</span>
+            <span class="outline-date-tag">6/27（土）18:00-21:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="outline-row">
+        <div class="outline-row__label">会場</div>
+        <div class="outline-row__value">青葉第一ビル 5F（東京都千代田区・九段下駅 徒歩約6分）</div>
+      </div>
+      <div class="outline-row">
+        <div class="outline-row__label">持ち物</div>
+        <div class="outline-row__value">筆記用具、メモ帳、飲み物など</div>
+      </div>
+      <div class="outline-row">
+        <div class="outline-row__label">服装</div>
+        <div class="outline-row__value">自由</div>
+      </div>
+      <div class="outline-row">
+        <div class="outline-row__label">参加費</div>
+        <div class="outline-row__value">無料（就活支援金5,000円支給）</div>
+      </div>
+      <div class="outline-row">
+        <div class="outline-row__label">定員</div>
+        <div class="outline-row__value">15〜20名（東大・旧帝・一橋大・東京科学大・早慶の28卒限定）<br><small style="color:#666;font-size:0.85em;">各回先着順で枠をご用意しております。</small></div>
+      </div>
+      <div class="outline-row">
+        <div class="outline-row__label">主催</div>
+        <div class="outline-row__value">株式会社bestiee</div>
+      </div>
+    </div>
+
+    <!-- Access & Map -->
+    <div class="section-outline__access">
+      <h3 class="section-outline__access-title">開催場所</h3>
+      <div class="access-tags">
+        <span class="access-tag"><span class="access-tag__icon">📍</span>東京都千代田区 青葉第一ビル 5F</span>
+        <span class="access-tag"><span class="access-tag__icon">🚇</span>九段下駅（東西線・半蔵門線・都営新宿線）徒歩約6分</span>
+      </div>
+      <div class="map-wrapper">
+        <iframe
+          src="https://maps.google.com/maps?q=東京都千代田区九段南2-3-1+青葉第一ビル&output=embed&z=17"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div><!-- end section-outline__access -->
+
+    <div class="section-outline__cta">
+      <a href="https://cheercareer.jp/events/441#cancel-scroll" class="section-outline__btn">15名枠に応募する</a>
+    </div>
+
+    <!-- Diagonal transition to next section (direction B) -->
+    <div class="section-outline__diagonal">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,140 1440,0 1440,140 0,140" fill="#edf1f8"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section-faq" id="faq">
+
+    <!-- Decorative triangles -->
+    <div class="faq-tri faq-tri--1">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.18)"/></svg>
+    </div>
+    <div class="faq-tri faq-tri--2">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.08)"/></svg>
+    </div>
+    <div class="faq-tri faq-tri--3">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(27,45,110,0.12)"/></svg>
+    </div>
+
+    <div class="section-faq__header">
+      <p class="section-faq__label">F A Q</p>
+      <h2 class="section-faq__title">よくある質問</h2>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span class="faq-item__q-badge">Q</span>
+          <span class="faq-item__q-text">就活をまだ本格的に始めていませんが、参加できますか？</span>
+          <span class="faq-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer">
+          <p>もちろんです。むしろ、就活の初期段階で企業からのフィードバックを受けることに大きな価値があります。「まだ志望業界が決まっていない」「自己分析が終わっていない」——そんな状態でも問題ありません。このイベントが、就活のスタートラインになります。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span class="faq-item__q-badge">Q</span>
+          <span class="faq-item__q-text">対象大学に在籍していますが、学部・学年は問いませんか？</span>
+          <span class="faq-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer">
+          <p>2028年3月卒業予定の方（来年度から学部3年・修士1年など）が対象です。学部・研究科は問いません。文系・理系いずれも歓迎です。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span class="faq-item__q-badge">Q</span>
+          <span class="faq-item__q-text">参加企業に興味がなくても、参加して意味がありますか？</span>
+          <span class="faq-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer">
+          <p>あります。このイベントの最大の価値は「企業からのフィードバック」です。参加企業への応募を前提としたイベントではないので、純粋に「企業から自分がどう見えているか」を知る機会として活用してください。フィードバックで得た気づきは、他の企業の選考にもそのまま活きます。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span class="faq-item__q-badge">Q</span>
+          <span class="faq-item__q-text">服装はスーツですか？</span>
+          <span class="faq-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer">
+          <p>自由です。私服で参加される方も多くいらっしゃいます。リラックスした状態でご参加ください。</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span class="faq-item__q-badge">Q</span>
+          <span class="faq-item__q-text">友達紹介の特典はどうすれば受け取れますか？</span>
+          <span class="faq-item__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+          </span>
+        </button>
+        <div class="faq-item__answer">
+          <p>申込フォームに紹介者の名前を記入する欄がありますので、そちらにご記入ください。紹介されたお友達が実際にイベントに参加した場合、双方に5,000円を支給します。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Diagonal transition to footer (direction A) -->
+    <div class="section-faq__diagonal">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="0,0 1440,140 1440,140 0,140" fill="#faf7f1"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO JOIN ============ -->
+  <section class="section-steps">
+    <div class="section-steps__header fade-in-up">
+      <p class="section-steps__eyebrow">H O W &nbsp; T O &nbsp; J O I N</p>
+      <h2 class="section-steps__title">参加まで、たった3ステップ。</h2>
+    </div>
+    <div class="steps-list">
+      <div class="step-item fade-in-up" data-delay="1">
+        <div class="step-item__num">01</div>
+        <p class="step-item__title">フォームで申し込む</p>
+        <p class="step-item__desc">所要2分。</p>
+      </div>
+      <div class="step-item__connector fade-in-up" data-delay="1">→</div>
+      <div class="step-item fade-in-up" data-delay="2">
+        <div class="step-item__num">02</div>
+        <p class="step-item__title">確認メールを受け取る</p>
+        <p class="step-item__desc">当日の詳細・会場案内・<br>持ち物をお知らせします。</p>
+      </div>
+      <div class="step-item__connector fade-in-up" data-delay="2">→</div>
+      <div class="step-item fade-in-up" data-delay="3">
+        <div class="step-item__num">03</div>
+        <p class="step-item__title">当日、会場へ</p>
+        <p class="step-item__desc">スーツ不要。筆記用具と<br>メモ帳だけ持って来てください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="section-final-cta">
+
+    <div class="final-tri final-tri--1">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.20)"/></svg>
+    </div>
+    <div class="final-tri final-tri--2">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(19,35,82,0.07)"/></svg>
+    </div>
+    <div class="final-tri final-tri--3">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(232,152,64,0.12)"/></svg>
+    </div>
+    <div class="final-tri final-tri--4">
+      <svg viewBox="0 0 100 100"><polygon points="50,5 95,95 5,95" fill="rgba(19,35,82,0.05)"/></svg>
+    </div>
+
+    <p class="final-cta__label">E A R L Y &nbsp; O F F E R &nbsp; M E E T U P</p>
+    <h2 class="final-cta__title">早期内定を、<br>掴みに行こう。</h2>
+    <p class="final-cta__subtitle">企業から個別フィードバックがもらえる、<br>上位校限定の少人数制座談会。</p>
+    <p class="final-cta__desc">1次面接・Webテスト免除の特別選考ルートへ。<br>たった3時間が、就活の流れを変える。</p>
+
+    <ul class="final-cta__badges">
+      <li>選考免除の可能性</li>
+      <li>人事から個別FB</li>
+      <li>支援金5,000円</li>
+    </ul>
+
+    <div class="final-cta__btn-wrap">
+      <span class="final-cta__btn-note">参加費無料</span>
+      <a href="https://cheercareer.jp/events/441#cancel-scroll" class="final-cta__btn">15名枠に応募する</a>
+    </div>
+
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <svg width="34" height="34" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#1b2d6e"/>
+          <path d="M7,23 L7,10 L16,18 L25,10 L25,23" stroke="#e89840" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="10" y="24" width="12" height="2.5" rx="1.25" fill="#e89840" opacity="0.55"/>
+        </svg>
+        <span class="nav__logo-text">
+          <span class="logo-ja">早期内定</span>
+          <span class="logo-en">meetup</span>
+        </span>
+      </div>
+      <p class="footer__copy">© 2026 株式会社bestiee / 早期内定meetup. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script>
+    // Mobile hamburger toggle
+    const hamburger = document.getElementById('js-hamburger');
+    const mobileMenu = document.getElementById('js-mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('is-open');
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('is-open');
+      });
+    });
+
+    // Progress bar
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+    }, { passive: true });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item__question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', !isOpen);
+        btn.nextElementSibling.classList.toggle('is-open', !isOpen);
+      });
+    });
+
+    // Scroll fade-in animation
+    const animateTargets = [
+      '.section-about__blockquote',
+      '.compare-col',
+      '.skip-diagram',
+      '.benefit',
+      '.flow-timeline',
+      '.flow-item',
+      '.company-card',
+      '.faq-item',
+    ];
+    animateTargets.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el, i) => {
+        el.classList.add('fade-in-up');
+        // Stagger cards in grids
+        const delay = i % 3;
+        if (delay > 0) el.setAttribute('data-delay', delay);
+      });
+    });
+
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => fadeObserver.observe(el));
+  </script>
+
+</body>
+</html>
